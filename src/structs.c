@@ -1,7 +1,7 @@
 #include "common.h"
 #include "structs.h"
 
-Entity ENTITIES[ENTITY_TOTAL] = {
+static Entity DEFAULT_ENTITIES[ENTITY_TOTAL] = {
     { 0 },
     {
         .id = ENTITY_PLAYER,

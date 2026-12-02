@@ -8,3 +8,9 @@ We're making a Zelda during the first few days for 6 DAYS STARTING DECEMBER Jam 
 1. level / room editor
 1. ???
 1. SHIP THE GAME
+
+## Sourced Art
+
+- [Google Sans](https://fonts.google.com/specimen/Google+Sans)
+- [Kenny Input Prompts](https://kenney.nl/assets/input-prompts)
+- [Kenny Scribble Dungeons](https://kenney.nl/assets/scribble-dungeons)

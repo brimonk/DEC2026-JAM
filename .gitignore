@@ -2,3 +2,4 @@ build/
 *.o
 *.d
 tags
+.gdb_history

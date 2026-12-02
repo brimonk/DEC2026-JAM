@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "raylib.h"
+#include "raymath.h"
 
 // NOTE We just yeet all of the data structures that we need on top of raylib here.
 //
@@ -131,9 +132,13 @@ enum {
     TILEKIND_TOTAL
 };
 
+#define TILEFLAG_COLLISION   0x0001
+
 typedef struct Tile {
     char *path;
     Image img;
+    Texture2D texture;
+    u32 flags;
 } Tile;
 
 #define DUNGEON_ROOM_W    28
@@ -149,18 +154,28 @@ typedef struct Entity {
     i32 id;
     f32 pos_x;
     f32 pos_y;
+    f32 vel_x;
+    f32 vel_y;
+    f32 rotation;
     i32 animation;
+    char *path;
+    Image img;
+    Texture2D texture;
 } Entity;
 
 enum {
-    ENTITY_NONE,
-    ENTITY_PLAYER,
-    ENTITY_TOTAL
+    ENTITYKIND_NONE,
+    ENTITYKIND_PLAYER,
+    ENTITYKIND_PLAYERHAND,
+    ENTITYKIND_PLAYERSWORD,
+    ENTITYKIND_TOTAL
 };
 
 typedef struct GameState {
-    Entity entities[ENTITY_TOTAL];
+    Entity entities[ENTITYKIND_TOTAL];
     Tile tiles[TILEKIND_TOTAL];
 } GameState;
+
+Entity *GetEntity(i32 entity);
 
 #endif // STRUCTS_H

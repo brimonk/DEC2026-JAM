@@ -2,7 +2,7 @@
 
 extern GameState *GAME_STATE;
 
-static void A_LoadAllSprites(void)
+static void A_LoadAllTileSprites(void)
 {
     struct {
         i32 e;
@@ -129,10 +129,50 @@ static void A_LoadAllSprites(void)
         }
 
         Image curr_img = LoadImage(map[i].path);
+
         GAME_STATE->tiles[i].path = map[i].path;
         GAME_STATE->tiles[i].img = curr_img;
+        GAME_STATE->tiles[i].texture = LoadTextureFromImage(curr_img);
+
+        assert(IsTextureValid(GAME_STATE->tiles[i].texture));
     }
 
+    // We manually set flags on various tiles here.
+    GAME_STATE->tiles[TILEKIND_WALL_CORNER].flags     |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL_CURVE].flags      |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL_DAMAGED].flags    |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL_DEMOLISHED].flags |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL_DIAGONAL].flags   |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL_EDGE].flags       |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL_HALF].flags       |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL].flags            |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL_SECRET].flags     |= TILEFLAG_COLLISION;
+    GAME_STATE->tiles[TILEKIND_WALL_TRAP].flags       |= TILEFLAG_COLLISION;
+}
+
+static void A_LoadAllEntitySprites(void)
+{
+    struct {
+        i32 e;
+        char *path;
+    } map[ENTITYKIND_TOTAL] = {
+        { ENTITYKIND_NONE, NULL },
+        { ENTITYKIND_PLAYER, "resources/kenney_scribbledungeons/PNG/Default_64px/Characters/green_character.png" },
+        { ENTITYKIND_PLAYERHAND, "resources/kenney_scribbledungeons/PNG/Default_64px/Characters/green_hand.png" },
+        { ENTITYKIND_PLAYERSWORD, "resources/kenney_scribbledungeons/PNG/Default_64px/Items/weapon_longsword.png" },
+    };
+
+    for (i32 i = 0; i < ARRSIZE(map); i++) {
+        if (map[i].path == NULL) {
+            continue;
+        }
+
+        Image curr_img = LoadImage(map[i].path);
+
+        GAME_STATE->entities[i].path = map[i].path;
+        GAME_STATE->entities[i].img = curr_img;
+        GAME_STATE->entities[i].texture = LoadTextureFromImage(curr_img);
+    }
 }
 
 static void A_LoadAllAudio(void)
@@ -141,9 +181,32 @@ static void A_LoadAllAudio(void)
 
 void A_Load(void)
 {
-    A_LoadAllSprites();
+    A_LoadAllTileSprites();
+    A_LoadAllEntitySprites();
+    A_LoadAllAudio();
+}
+
+static void A_ReleaseAllSprites(void)
+{
+    for (i32 i = 0; i < ARRSIZE(GAME_STATE->tiles); i++) {
+        if (GAME_STATE->tiles[i].path) {
+            // UnloadTexture(GAME_STATE->tiles[i].texture);
+            UnloadImage(GAME_STATE->tiles[i].img);
+        }
+    }
+}
+
+static void A_ReleaseAllAudio(void)
+{
 }
 
 void A_Release(void)
 {
+    A_ReleaseAllSprites();
+    A_ReleaseAllAudio();
+}
+
+Tile *GetTile(i32 kind)
+{
+    return &GAME_STATE->tiles[kind];
 }

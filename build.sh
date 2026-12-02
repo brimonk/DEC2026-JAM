@@ -15,14 +15,14 @@ function check_dep() {
 
 mkdir -pv build
 pushd build
-rm -f * # clean from whatever build we just did (cmake won't blast over different build files)
+rm -rf * # clean from whatever build we just did (cmake won't blast over different build files)
 
 if [[ $# -gt 1 && "${1:-}" = "web" ]]; then
     check_dep "emcmake" && check_dep "emmake" || { popd > /dev/null; exit 1; }
     emcmake cmake .. -DPLATFORM=Web && emmake make -j${NUM_JOBS}
 else
     check_dep "cmake" && check_dep "make" || { popd > /dev/null; exit 1; }
-    cmake .. && make -j${NUM_JOBS}
+    cmake .. -DCMAKE_BUILD_TYPE=Debug && make -j${NUM_JOBS}
 fi
 RC=$?
 

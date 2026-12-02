@@ -7,6 +7,8 @@ We're making a Zelda during the first few days for 6 DAYS STARTING DECEMBER Jam 
 1. art (see [ARTLIST.md](ARTLIST.md) for what we need as of right now)
 1. level / room editor
 1. ???
+1. BUGS
+    - unloading texture at the end crashes (raylib problem? my gpu problem? Jensen why?)
 1. SHIP THE GAME
 
 ## Sourced Art

@@ -173,6 +173,11 @@ static void A_LoadAllEntitySprites(void)
         GAME_STATE->entities[i].img = curr_img;
         GAME_STATE->entities[i].texture = LoadTextureFromImage(curr_img);
     }
+
+    // special asset fixes
+
+    // sword needs to face east when the player does
+    GAME_STATE->entities[ENTITYKIND_PLAYERSWORD].asset_rotation = (M_PI / 2);
 }
 
 static void A_LoadAllAudio(void)

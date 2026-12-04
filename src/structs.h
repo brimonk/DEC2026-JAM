@@ -157,6 +157,7 @@ typedef struct Entity {
     f32 vel_x;
     f32 vel_y;
     f32 rotation;
+    f32 asset_rotation;
     i32 animation;
     char *path;
     Image img;
